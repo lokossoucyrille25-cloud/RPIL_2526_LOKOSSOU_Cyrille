@@ -4,13 +4,13 @@ from psycopg2.extras import RealDictCursor
 
 app = Flask(__name__)
 
-# Configuration de la connexion PostgreSQL
+# Configuration de la connexion 
 def get_db_connection():
     return psycopg2.connect(
         host="localhost",
         database="ifri_mentorlink 2",
-        user="postgres",             # Votre nom d'utilisateur PostgreSQL (souvent 'postgres')
-        password="loko" # Votre mot de passe PostgreSQL
+        user="postgres",             
+        password="loko" 
     )
 
 def calculer_matching(mentor, matieres_recherchees, heure_souhaitee, filiere_recherche):
@@ -23,7 +23,7 @@ def calculer_matching(mentor, matieres_recherchees, heure_souhaitee, filiere_rec
     
     # 2. Vérification de la tolérance horaire (+/- 1 heure)
     if abs(mentor['heure_dispo'] - heure_souhaitee) > 1:
-        return None # Hors créneau
+        return None 
     
     # 3. Calcul du Score de compatibilité simple
     score = len(matieres_communes) * 10 # 10 points par matière en commun
